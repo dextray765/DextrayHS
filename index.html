@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Прошивка Dextray HS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <div class="wrap">
+      <aside>
+        <div class="logo">
+          <img id="mark" src="img/shark.png" alt="" />Dextray HS
+        </div>
+        <nav id="nav">
+          <a href="#overview">Обзор</a>
+          <a href="#download">Скачать</a>
+          <a href="#changes">Список изменений</a>
+          <a href="#security">Безопасность</a>
+          <a href="#stock">О стоке</a>
+          <a href="#devices">Поддержка</a>
+          <a href="#terms">Условия</a>
+        </nav>
+      </aside>
+      <main id="main">
+        <section class="page active" id="overview">
+          <img
+            class="hero"
+            id="hero"
+            src="img/preview.jpg"
+            alt="Интерфейс Dextray HS"
+          />
+          <h1>Dextray HS</h1>
+          <a class="dl" href="#download">Скачать прошивку</a>
+          <p>
+            Очищенная прошивка для приставок на базе HiSilicon Hi3798MRBCV310.
+            Список поддерживаемых устройств - в разделе
+            <a href="#devices">«Поддержка»</a>.
+          </p>
+          <p>
+            Основана на
+            <a
+              href="https://drive.google.com/drive/folders/1etPmH8ZG4UtPHI3Vf1U9MUHl5_gK_s-E"
+              target="_blank"
+              rel="noopener"
+              >модификации от Sergey Lepeshkin (Z01S-V13.1 TV BOX firmware mod
+              v.0.2 17.10.2025)</a
+            >.
+          </p>
+          <p>
+            Сообщество в Telegram:
+            <a href="https://t.me/dextray_hs" target="_blank" rel="noopener"
+              >t.me/dextray_hs</a
+            >.
+          </p>
+          <h2>Изменения</h2>
+          <ul>
+            <li>
+              Удалена проверка устройства через LzService: она отправляла
+              серийный номер и данные на ovshisi.aihmong.com.
+            </li>
+            <li>
+              Удалены операторские механизмы China Mobile / IPTV, GApps, караоке
+              и китайские NTP-серверы.
+            </li>
+            <li>
+              Новый лаунчер и набор приложений; HiRMService переписан с нуля.
+            </li>
+            <li>Recovery переведён.</li>
+          </ul>
+          <p>
+            Подробнее - в разделе <a href="#changes">«Список изменений»</a>.
+          </p>
+        </section>
+        <section class="page" id="download">
+          <h1>Скачать</h1>
+          <!-- Для скачивания вставьте прямую ссылку в href -->
+          <a
+            class="dl"
+            id="dl-link"
+            href=""
+            target="_blank"
+            rel="noopener"
+            hidden
+            >Скачать update.zip</a
+          >
+          <span class="dl off" id="dl-off">Soon</span>
+          <p>
+            SHA-256:
+            <code
+              >631dd9665f9a87a32345fbfb18d4ca0097a8c0e99d10473684b7b1f70841802c</code
+            >
+          </p>
+          <p>
+            Скачивая и устанавливая Dextray HS, вы соглашаетесь с
+            <a href="#terms">условиями</a>.
+          </p>
+          <h2>Установка</h2>
+          <p>
+            Скопируйте <code>update.zip</code> в корень FAT32 флешки, затем
+            перейдите в меню «Настройки → Об устройстве → Local Update» и
+            выберите свой накопитель.
+          </p>
+        </section>
+        <section class="page" id="changes">
+          <h1>Список изменений</h1>
+          <h2>Init</h2>
+          <ul>
+            <li>
+              <code>init.rc</code>: удалён сервис
+              <code>flash_recovery</code> (<code>install-recovery.sh</code>
+              перезаписывал recovery при загрузке).
+            </li>
+            <li>
+              <code>init.bigfish.rc</code>: удалён
+              <code>hikaraokeservice</code>.
+            </li>
+            <li>
+              <code>vendor/etc/init/hw/init.bigfish.rc</code>: убрано:
+              монтирование functionfs для ADB, порты сетевого ADB 3222 и 5555,
+              сервис <code>preinstall</code>.
+            </li>
+            <li>
+              <code>plat_service_contexts</code>,
+              <code>vendor_file_contexts</code>: убраны записи
+              <code>hikaraokeservice</code>.
+            </li>
+          </ul>
+          <h2>Свойства системы</h2>
+          <div class="scroll">
+            <table>
+              <tr>
+                <th>Свойство</th>
+                <th>Сток</th>
+                <th>Public</th>
+              </tr>
+              <tr>
+                <td>бренд / модель</td>
+                <td>AllWinner / TVBOX</td>
+                <td>Dextray / HiSilicon</td>
+              </tr>
+              <tr>
+                <td>chipset</td>
+                <td>H313-2</td>
+                <td>HiSilicon Hi3798MV300H</td>
+              </tr>
+              <tr>
+                <td>release</td>
+                <td>11.1</td>
+                <td>9 (реальная, SDK 28)</td>
+              </tr>
+              <tr>
+                <td>fingerprint</td>
+                <td>google/walley/eros-p1:10/…</td>
+                <td>Dextray/HiSilicon/Dextray:9/…</td>
+              </tr>
+              <tr>
+                <td>сборка</td>
+                <td>18.02.2025</td>
+                <td>22.12.2026, userdebug, test-keys</td>
+              </tr>
+              <tr>
+                <td><code>persist.prop.logcat.enable</code></td>
+                <td>true</td>
+                <td>false</td>
+              </tr>
+              <tr>
+                <td><code>persist.sys.usb.config</code></td>
+                <td>adb</td>
+                <td>none</td>
+              </tr>
+              <tr>
+                <td><code>persist.karaoke.enable</code></td>
+                <td>true</td>
+                <td>удалено</td>
+              </tr>
+            </table>
+          </div>
+          <h2>Приложения</h2>
+          <p>Добавлены в <code>/system/app</code>:</p>
+          <div class="scroll">
+            <table>
+              <tr>
+                <th>Приложение</th>
+                <th>Пакет</th>
+                <th>Версия</th>
+              </tr>
+              <tr>
+                <td>tvOSLauncher (HOME)</td>
+                <td>com.techgenius.tvoslauncher</td>
+                <td>2.5.0</td>
+              </tr>
+              <tr>
+                <td>SmartTube</td>
+                <td>org.smarttube.stable</td>
+                <td>32.99</td>
+              </tr>
+              <tr>
+                <td>LocalSend</td>
+                <td>org.localsend.localsend_app</td>
+                <td>1.19.1</td>
+              </tr>
+              <tr>
+                <td>Fluffy</td>
+                <td>app.fluffy</td>
+                <td>4.7.4</td>
+              </tr>
+              <tr>
+                <td>Flicky</td>
+                <td>app.flicky</td>
+                <td>4.6.6</td>
+              </tr>
+              <tr>
+                <td>OnePage</td>
+                <td>io.github.lucaswotta.onepage</td>
+                <td>0.4.2</td>
+              </tr>
+            </table>
+          </div>
+          <h2>HiRMService 1.0 → 2.0-foss</h2>
+          <p>
+            <a
+              href="https://github.com/dextray765/HiRMService"
+              target="_blank"
+              rel="noopener"
+              >github.com/dextray765/HiRMService</a
+            >
+          </p>
+          <p>
+            Вендорская реализация корректного ухода в сон и управления
+            видеопамятью (ION-пулом).
+          </p>
+          <p>
+            Классов было 1838, стало 25. Удалено 1832, добавлено 19, изменено 5.
+          </p>
+          <h3>Удалены</h3>
+          <p>
+            Google: PrebuiltGmsCorePano (GMS 21.30.14), Tubesky (Play Store),
+            GoogleServicesFramework, GoogleBackupTransport, GooglePartnerSetup,
+            GoogleOneTimeInitializer, ConfigUpdater, GoogleContactsSyncAdapter,
+            GoogleExtServices, GoogleExtShared (AOSP ExtServices и ExtShared
+            остались).
+          </p>
+          <ul>
+            <li><code>/system/app/DyFactoryTest</code></li>
+            <li><code>/system/app/HiFileManager</code></li>
+            <li><code>/system/app/HiGalleryL</code></li>
+            <li><code>/system/app/HiMac</code></li>
+            <li><code>/system/app/MboxLauncher</code></li>
+            <li><code>/system/app/SysPlugin</code></li>
+            <li><code>/system/app/HiMusic</code></li>
+            <li><code>HiRMService</code></li>
+          </ul>
+          <h3>TvSettings: изменено 7 классов</h3>
+          <div class="scroll">
+            <table>
+              <tr>
+                <th>Класс</th>
+                <th>Изменение</th>
+              </tr>
+              <tr>
+                <td>
+                  <code
+                    >settingslib…AbstractBluetoothAddressPreferenceController</code
+                  >
+                </td>
+                <td>пункт скрыт, если нет <code>/sys/class/bluetooth</code></td>
+              </tr>
+              <tr>
+                <td>
+                  <code
+                    >settingslib…AbstractConnectivityPreferenceController</code
+                  >
+                </td>
+                <td>
+                  <code>onStart</code> без проверки
+                  <code>CHANGE_NETWORK_STATE</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code
+                    >settingslib…AbstractEthMacAddressPreferenceController</code
+                  >
+                </td>
+                <td>
+                  MAC читается из <code>/sys/class/net/eth1/address</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code
+                    >settingslib…AbstractWifiMacAddressPreferenceController</code
+                  >
+                </td>
+                <td>MAC из <code>wlan0</code> с кэшем</td>
+              </tr>
+              <tr>
+                <td><code>tv.settings.MainFragment</code></td>
+                <td>
+                  Bluetooth и аксессуары только при наличии адаптера или донгла
+                </td>
+              </tr>
+              <tr>
+                <td><code>tv.settings.RamRomSdk</code></td>
+                <td>
+                  реальные RAM, ROM и версия Android вместо значений из
+                  <code>/private/sdk.config</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>tv.settings.about.StatusFragment</code></td>
+                <td>
+                  убран запуск <code>com.example.himac</code> по клику на MAC
+                </td>
+              </tr>
+            </table>
+          </div>
+          <h2>Нативные бинарники</h2>
+          <ul>
+            <li><code>/system/bin/updater</code></li>
+            <li><code>/system/bin/update_engine</code></li>
+            <li>
+              <code>/system/bin/lz_plug</code> - root-шелл на TCP-порту, бэкдор
+            </li>
+            <li>
+              <code>/system/bin/cmd_root</code> - root-шелл на TCP-порту,
+              бэкдор; также удалено соответствующее описание сервиса из
+              <code>init.bigfish.rc</code>
+            </li>
+          </ul>
+          <h2>Framework (boot classpath)</h2>
+          <h3>Удалённые классы</h3>
+          <ul>
+            <li>
+              <code>android.stb</code>: <code>STBManager</code>,
+              <code>STBManagerImpl</code>, <code>ISTBManager</code>,
+              <code>ICmdCallback</code>, <code>IOnValueChangeListener</code> (с
+              <code>Stub</code> и <code>Proxy</code>).
+            </li>
+            <li>
+              <code>com.hivendor.karaoke</code>: <code>Karaoke</code>,
+              <code>HiKaraokeAudioRecord</code>,
+              <code>HiKaraokeMediaRecorder</code>, <code>MicphoneManage</code>,
+              <code>MicphoneService</code>, <code>RTSoundEffectsManage</code>,
+              <code>RTSoundEffectsService</code>, <code>IMicphoneService</code>,
+              <code>IRTSoundEffectsService</code>.
+            </li>
+            <li>
+              <code>com.cmcc.media</code>: <code>AudioSource</code>,
+              <code>MediaPlayerEx</code>, <code>MediaRecorderEx</code>,
+              <code>Micphone</code>, <code>RTSoundEffects</code>.
+            </li>
+            <li>
+              <code>android.util.NtpTrustedTimeEx</code> (и вложенные),
+              <code>android.media.MediaPlayerSoftDetect</code> (мониторинг
+              качества воспроизведения).
+            </li>
+            <li>
+              Анонимные:
+              <code>SystemServiceRegistry$19</code
+              >/<code>$32</code>/<code>$33</code>,
+              <code>EthernetManager$1</code>, <code>RecoverySystem$4</code>.
+            </li>
+          </ul>
+          <h2>system_server (services)</h2>
+          <p>10 классов удалено, 4 добавлено, 15 изменено.</p>
+          <p>
+            <strong>Удалены:</strong> <code>LzService</code> и 7 вложенных
+            классов, <code>stb.StbManagerService</code>,
+            <code>NetworkTimeUpdateService$1</code>.
+          </p>
+          <p>
+            <strong>Добавлены:</strong> <code>PanelLedService</code> и его
+            <code>MountReceiver</code>, <code>NetworkReceiver</code>,
+            <code>PlaybackReceiver</code>. Управляет только LED-панелью
+            <code>/dev/sm1628c</code> и сетевым светодиодом, без сетевых
+            запросов.
+          </p>
+          <p>
+            Ранее в LzService была нерабочая реализация отправки аппаратных
+            идентификаторов на ovshisi.aihmong.com.
+          </p>
+          <h2>Медиакодеки</h2>
+          <p>Удалены:</p>
+          <ul>
+            <li>OMX.hivendor VP9 и VP9.secure</li>
+            <li>OMX.hivendor VP8</li>
+            <li>OMX.google VP9 decoder и encoder</li>
+            <li>OMX.google VP8</li>
+          </ul>
+          <p>Чип не поддерживает их аппаратно.</p>
+          <h2>Recovery</h2>
+          <p>Вендорский <code>recovery.img</code> полностью переведён.</p>
+          <h2>Другое</h2>
+          <ul>
+            <li>
+              Удалены: <code>hikaraokeservice</code>,
+              <code>install-recovery.sh</code>, <code>preinstall.sh</code>,
+              <code>recovery-from-boot.p</code>.
+            </li>
+            <li>
+              Удалены библиотеки: <code>libhikaraoke*</code> (3),
+              <code>libkaraoke_jni</code>, <code>libhi_karaoke</code> (vendor),
+              отладочные <code>libadbconnectiond</code>,
+              <code>libopenjdkd</code>, <code>libopenjdkjvmd</code>,
+              <code>libopenjdkjvmtid</code>.
+            </li>
+            <li>
+              Удалены конфиги Google в <code>etc/permissions</code> и
+              <code>etc/sysconfig</code>, <code>services.jar.prof</code>,
+              <code>Aging_Test_Video.mp4</code>.
+            </li>
+            <li>
+              Добавлены распакованные <code>.so</code> новых приложений,
+              <code>webview</code> и <code>CtsShim</code>.
+            </li>
+            <li>Новая <code>bootanimation.zip</code>.</li>
+          </ul>
+        </section>
+        <section class="page" id="security">
+          <h1>Безопасность</h1>
+          <p>
+            Прошивка и все её компоненты подписаны AOSP-ключами testkey и
+            доверяют им; приватная часть этих ключей открыта. Любой APK,
+            подписанный platform-ключом testkey, получает системные
+            signature-разрешения, а с
+            <code>sharedUserId="android.uid.system"</code> работает под UID
+            system. В прошивке также остался бинарник <code>su</code>, поэтому
+            при включённом ADB вредоносное приложение может получить полный root
+            над приставкой. Кроме того, recovery примет обновление, подписанное
+            testkey, от кого угодно. Рекомендую переподписать всё своими ключами
+            - чуть позже опубликую скрипты для этого.
+          </p>
+        </section>
+        <section class="page" id="stock">
+          <h1>О стоке</h1>
+          <p>
+            Стоковая прошивка при штатном поведении разворачивает прокси-узел и
+            проксирует чужой трафик. Ближе к середине - концу января я, скорее
+            всего, выпущу небольшое исследование об этом. Для предотвращения
+            распространения я отправил образцы вредоносного ПО в ShadowServer.
+            Коротко о схеме заражения:
+          </p>
+          <div class="flow">
+            SysPlugin → менеджер вредоносных плагинов → прокси-релей
+          </div>
+          <p>
+            Причём в этом явно замешаны две компании: Lunzn и Aihmong. Кстати, и
+            sysplugin, и lz_plug - бэкдоры Lunzn. Обе компании сидят в одном
+            офисе, скорее всего, даже на одном этаже.
+          </p>
+        </section>
+        <section class="page" id="devices">
+          <h1>Поддержка</h1>
+          <h2>Поддерживаемые устройства</h2>
+          <div class="scroll">
+            <table>
+              <tr>
+                <th>Ревизия платы</th>
+                <th>Конфигурация памяти</th>
+                <th>Wi-Fi-чип</th>
+                <th>Статус</th>
+              </tr>
+              <tr>
+                <td>Z05S-V20</td>
+                <td>1/8 ГБ</td>
+                <td>TXW-901</td>
+                <td>Проверено, работает</td>
+              </tr>
+              <tr>
+                <td>Z01S-V13.1</td>
+                <td>1/8 ГБ</td>
+                <td>TXW-901</td>
+                <td>В ближайшее время будет проверено</td>
+              </tr>
+            </table>
+          </div>
+          <p>
+            Список будет обновляться. Буду рад тестировщикам - пишите в наше
+            <a href="https://t.me/dextray_hs" target="_blank" rel="noopener"
+              >Telegram-сообщество</a
+            >.
+          </p>
+        </section>
+        <section class="page" id="terms">
+          <h1>Условия</h1>
+          <p>
+            Прошивка распространяется по условиям «как есть» (AS-IS). Автор не
+            несёт ответственности за возможный выход устройства из строя
+            («окирпичивание»), потерю данных, некорректную работу модулей или
+            любой другой ущерб, возникший в результате установки или
+            использования данного ПО. Так как сама прошивка проприетарная и
+            распространяется без исходников, я не могу защитить её условиями
+            AGPL-v3 - все действия вы выполняете на свой страх и риск.
+            Коммерческое использование и платная установка без согласия автора
+            (<a
+              href="https://github.com/dextray765"
+              target="_blank"
+              rel="noopener"
+              >@dextray765 на GitHub</a
+            >) запрещены.
+          </p>
+          <p>
+            Прошивка основана на модификации Sergey Lepeshkin - Z01S-V13.1 TV
+            BOX firmware mod v.0.2 (17.10.2025).
+          </p>
+          <p>
+            Сайт и весь размещённый на нём текстовый, фото- и видеоконтент
+            защищены лицензией CC BY-NC 4.0.
+          </p>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
