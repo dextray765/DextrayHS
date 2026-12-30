@@ -1,10 +1,3 @@
-const dlLink = document.getElementById("dl-link");
-const dlOff = document.getElementById("dl-off");
-if (dlLink && dlOff) {
-  const hasLink = dlLink.getAttribute("href");
-  dlLink.hidden = !hasLink;
-  dlOff.hidden = !!hasLink;
-}
 const pages = [...document.querySelectorAll("main .page")];
 const pageById = new Map(pages.map((p) => [p.id, p]));
 const navEl = document.getElementById("nav");
